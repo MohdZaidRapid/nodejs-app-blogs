@@ -1,0 +1,29 @@
+<html>
+  <head>
+    <title>New Blog</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    />
+  </head>
+  <body class="container p-5">
+    <h2>Add Blog</h2>
+    <form action="/blogs" method="POST" enctype="multipart/form-data">
+      <input type="hidden" name="createdBy" value="<%= email %>" />
+      <input type="hidden" name="token" value="<%= token %>" />
+      <div class="mb-3">
+        <label>Title:</label>
+        <input type="text" name="title" class="form-control" required />
+      </div>
+      <div class="mb-3">
+        <label>Image:</label>
+        <input type="file" name="image" class="form-control" required />
+      </div>
+      <div class="mb-3">
+        <label>Description:</label>
+        <textarea name="description" class="form-control" required></textarea>
+      </div>
+      <button class="btn btn-success">Add Blog</button>
+    </form>
+  </body>
+</html>
